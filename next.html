@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  background: radial-gradient(circle,#2b1055,#7597de);
+  font-family:'Poppins',sans-serif;
+  color:white;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  height:100vh;
+  text-align:center;
+  overflow:hidden;
+}
+
+/* Scratch Card */
+.scratch-card{
+  position:relative;
+  width:280px;
+  height:380px;
+}
+
+#slideImage{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  border-radius:20px;
+  object-fit:cover;
+  display:none;
+  z-index:1;
+}
+
+#scratchCanvas{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  border-radius:20px;
+  z-index:2;
+}
+
+.scratch-text{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-size:20px;
+  font-weight:bold;
+  color:#ffeb3b;
+  text-shadow:0 0 10px black;
+  pointer-events:none;
+  z-index:3;
+}
+
+#typeText{
+  margin-top:20px;
+  max-width:280px;
+  font-size:18px;
+}
+
+/* FIREWORK SPARK */
+.spark{
+  position:absolute;
+  width:5px;
+  height:10px;
+  border-radius:50%;
+  animation:explode 3s ease-out backwards;
+  pointer-events:none;
+  z-index:5;
+}
+
+@keyframes explode{
+  0%{
+    transform:translate(0,0) scale(1);
+    opacity:1;
+  }
+  100%{
+    transform:translate(var(--x),var(--y)) scale(0);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h2>My Soul ❤️✨</h2>
+
+<div class="scratch-card">
+  <img id="slideImage" src="IMG_20230213_235502.jpg">
+  <div class="scratch-text">✨ Scratch Me ✨</div>
+  <canvas id="scratchCanvas"></canvas>
+</div>
+<!-- Add after typewriter function or inside revealSurprise -->
+<!-- Button -->
+<button id="celebrateBtn" style="
+  display:none;
+  margin-top:20px;
+  padding:12px 25px;
+  font-size:16px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(45deg,#ff4d6d,#ff9e00);
+  color:white;
+  cursor:pointer;
+  box-shadow:0 0 10px #ffeb3b;
+">Let's Celebrate 🎉</button>
+
+<p id="typeText"></p>
+
+<audio id="bgMusic" src="en moochu ava pechu ava ð__©â_¤ï¸_â__ð_©¹ð_¦_.mp3"></audio>
+
+<script>
+const canvas=document.getElementById("scratchCanvas");
+const ctx=canvas.getContext("2d");
+
+canvas.width=canvas.offsetWidth;
+canvas.height=canvas.offsetHeight;
+
+ctx.fillStyle="#c0c0c0";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+ctx.globalCompositeOperation="destination-out";
+
+let scratchCount=0;
+let isDrawing=false;
+
+canvas.addEventListener("mousedown",startScratch);
+canvas.addEventListener("touchstart",startScratch);
+canvas.addEventListener("mousemove",scratch);
+canvas.addEventListener("touchmove",scratch);
+canvas.addEventListener("mouseup",()=>isDrawing=false);
+canvas.addEventListener("touchend",()=>isDrawing=false);
+
+function startScratch(){
+  isDrawing=true;
+  scratchCount++;
+  if(scratchCount>=2){
+    revealSurprise();
+  }
+}
+
+function scratch(e){
+  if(!isDrawing)return;
+  let rect=canvas.getBoundingClientRect();
+  let x=(e.touches?e.touches[0].clientX:e.clientX)-rect.left;
+  let y=(e.touches?e.touches[0].clientY:e.clientY)-rect.top;
+  ctx.beginPath();
+  ctx.arc(x,y,25,0,Math.PI*2);
+  ctx.fill();
+}
+
+/* Reveal */
+function revealSurprise(){
+  canvas.style.display="none";
+  document.querySelector(".scratch-text").style.display="none";
+
+  const slideImage = document.getElementById("slideImage");
+  slideImage.style.display = "block";
+
+  const bgMusic = document.getElementById("bgMusic");
+  bgMusic.play();
+
+  startFireworks();
+  typeWriter();
+
+  // song play nadakumbodhu images loop
+  let i = 0;
+  const images = [
+
+   
+    "Snapchat-1377259706.jpg",
+"IMG20210426131657.jpg",
+"IMG20221106180857.jpg",
+ "IMG_20230213_235502.jpg",
+"Snapchat-2098979163.jpg",
+"IMG20221107132212.jpg",
+"Snapchat-1989028057.jpg",
+"Snapchat-1600275883.jpg"
+  ];
+
+  const interval = setInterval(()=>{
+    slideImage.src = images[i];
+    i = (i+1) % images.length; // loop
+  }, 2000);
+
+  // song mudichitu loop stop
+  bgMusic.onended = () => {
+    clearInterval(interval); // loop stop aagum
+    slideImage.src = images[images.length-1]; // last image display
+    document.getElementById("celebrateBtn").style.display = "inline-block"; // button show
+  };
+}
+
+
+/* Slideshow */
+let images=[
+ 
+    "Snapchat-1377259706.jpg",
+"IMG20210426131657.jpg",
+"IMG20221106180857.jpg",
+ "IMG_20230213_235502.jpg",
+"Snapchat-2098979163.jpg",
+"IMG20221107132212.jpg",
+"Snapchat-1989028057.jpg",
+"Snapchat-1600275883.jpg"
+  ];
+
+let index=0;
+
+function startSlideshow(){
+  setInterval(()=>{
+    index=(index+1)%images.length;
+    document.getElementById("slideImage").src=images[index];
+  },2000);
+}
+
+/* Typewriter */
+function typeWriter(){
+  let text="Thank you so much for being in my life ❤️💯 Every moment with you is special to me..Love you so much..🤩🤗💞";
+  let i=0;
+  function typing(){
+    if(i<text.length){
+      document.getElementById("typeText").innerHTML+=text.charAt(i);
+      i++;
+      setTimeout(typing,50);
+    }
+  }
+  typing();
+}
+
+/* CONTINUOUS FIREWORKS AROUND IMAGE */
+function startFireworks(){
+
+  setInterval(()=>{
+
+    const screenWidth = window.innerWidth;
+    const screenHeight = window.innerHeight;
+
+    const corners = [
+      {x:0, y:0},                         // top-left
+      {x:screenWidth, y:0},               // top-right
+      {x:0, y:screenHeight},              // bottom-left
+      {x:screenWidth, y:screenHeight}     // bottom-right
+    ];
+
+    corners.forEach(corner=>{
+
+      for(let i=0;i<25;i++){
+
+        let spark=document.createElement("div");
+        spark.className="spark";
+
+        const colors=["#ff4d6d","#ffcc33","#4cc9f0","#90be6d","#f72585","#ffffff"];
+        spark.style.background=colors[Math.floor(Math.random()*colors.length)];
+
+        spark.style.position="fixed";  // IMPORTANT (full screen)
+
+        spark.style.left=corner.x+"px";
+        spark.style.top=corner.y+"px";
+
+        let angle=Math.random()*Math.PI/2;
+
+        // outward direction based on corner
+        if(corner.x===0 && corner.y===0){
+          angle = Math.random()*Math.PI/2;
+        }
+        else if(corner.x>0 && corner.y===0){
+          angle = Math.PI/2 + Math.random()*Math.PI/2;
+        }
+        else if(corner.x===0 && corner.y>0){
+          angle = -Math.random()*Math.PI/2;
+        }
+        else{
+          angle = Math.PI + Math.random()*Math.PI/2;
+        }
+
+        let radius=150+Math.random()*150;
+
+        let x=Math.cos(angle)*radius;
+        let y=Math.sin(angle)*radius;
+
+        spark.style.setProperty("--x",x+"px");
+        spark.style.setProperty("--y",y+"px");
+
+        document.body.appendChild(spark);
+
+        setTimeout(()=>spark.remove(),2000);
+      }
+
+    });
+
+  },1000);
+}
+// inside revealSurprise(), after typeWriter()
+const bgMusic = document.getElementById("bgMusic");
+bgMusic.onended = () => {
+  document.getElementById("celebrateBtn").style.display = "inline-block";
+};
+
+// optional: button click action
+document.getElementById("celebrateBtn").addEventListener("click", () => {
+    alert("Party Time! 🥳"); 
+    // illa enna panna venum-na, slideshow/fireworks continue panna mudiyum
+});
+let slideshowInterval; // store interval ID
+
+function startSlideshow(){
+  let i = 0;
+  slideshowInterval = setInterval(()=>{
+    i++;
+    if(i >= images.length){ // song mudichitu slideshow stop panna
+      clearInterval(slideshowInterval);
+      return;
+    }
+    document.getElementById("slideImage").src = images[i];
+  },2000);
+}
+// Celebrate button click — go to next page
+document.getElementById("celebrateBtn").addEventListener("click", () => {
+    window.location.href = "demo.html"; // replace with your actual next page URL
+});
+
+
+</script>
+
+</body>
+</html>

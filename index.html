@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:radial-gradient(circle at center,#4a220f,#1e0f07 70%);
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:white;
+font-family:'Poppins',sans-serif;
+overflow:hidden;
+position:relative;
+}
+
+/* Title */
+h1{
+  font-family:'Pacifico',cursive;
+  font-size:50px;
+  margin-bottom:15px;
+  color:#ffcc33; /* solid gold color for clarity on mobile */
+  text-shadow: 0 0 15px rgba(255,204,51,0.8);
+  z-index:2;
+}
+
+/* Message */
+.message{
+max-width:700px;
+font-size:18px;
+line-height:1.6;
+margin-bottom:40px;
+z-index:2;
+}
+
+.message span{
+color:#ff66c4;
+font-weight:bold;
+}
+
+/* Next Button */
+.next-btn{
+margin-top:-18px;
+padding:12px 25px;
+background:linear-gradient(45deg,#ff4d6d,#ff9e00);
+border:none;
+border-radius:30px;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+z-index:2;
+}
+
+.next-btn:hover{
+transform:scale(1.1);
+box-shadow:0 0 15px gold;
+}
+
+/* Star Fireworks */
+.firework{
+position:absolute;
+background:rgb(250, 249, 246); /* solid gold star */
+clip-path: polygon(
+50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%,
+50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%
+);
+animation:explode 1.5s infinite ease-out;
+opacity:0.9;
+}
+
+/* Star positions and sizes */
+.fw1{top:15%;left:20%;width:10px;height:10px;}
+.fw2{top:25%;right:25%;width:6px;height:6px;animation-delay:0.5s;}
+.fw3{top:10%;right:40%;width:5px;height:5px;animation-delay:1s;}
+.fw4{top:30%;left:50%;width:4px;height:4px;animation-delay:1.2s;}
+.fw5{top:35%;left:60%;width:3px;height:3px;animation-delay:0.7s;}
+.fw6{top:45%;right:50%;width:4px;height:4px;animation-delay:1.5s;}
+.fw7{top:50%;left:30%;width:3px;height:3px;animation-delay:2s;}
+.fw8{top:55%;right:20%;width:5px;height:5px;animation-delay:0.3s;}
+
+@keyframes explode{
+0%{transform:scale(0);}
+50%{transform:scale(5);opacity:1;}
+100%{transform:scale(0);opacity:0;}
+}
+
+/* Balloons */
+.balloon{
+position:absolute;
+width:60px;
+height:80px;
+border-radius:50% 50% 45% 45%;
+animation:float 6s ease-in-out infinite;
+box-shadow:inset -8px -12px 20px rgba(0,0,0,0.3);
+}
+
+.balloon::before{
+content:"";
+position:absolute;
+width:20px;
+height:28px;
+background:rgba(255,255,255,0.4);
+border-radius:50%;
+top:15px;
+left:15px;
+}
+
+.balloon::after{
+content:"";
+position:absolute;
+width:2px;
+height:70px;
+background:white;
+top:80px;
+left:50%;
+transform:translateX(-50%);
+}
+
+.b1{left:10%;bottom:50px;background:linear-gradient(#ff4d6d,#c9184a);}
+.b2{right:10%;bottom:50px;background:linear-gradient(#4cc9f0,#4361ee);animation-delay:1s;}
+.b3{left:20%;bottom:10px;background:linear-gradient(#f9c74f,#f9844a);animation-delay:2s;}
+.b4{right:20%;bottom:10px;background:linear-gradient(#90be6d,#43aa8b);animation-delay:3s;}
+
+@keyframes float{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-20px);}
+}
+
+/* Party Flags (Kodi) */
+.flags{
+position:absolute;
+top:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+padding:0 20px;
+}
+
+.flag-group{
+display:flex;
+gap:5px;
+}
+
+.flag{
+width:0;
+height:0;
+border-left:15px solid transparent;
+border-right:15px solid transparent;
+border-top:25px solid red;
+}
+
+.flag:nth-child(2){border-top-color:blue;}
+.flag:nth-child(3){border-top-color:yellow;}
+.flag:nth-child(4){border-top-color:green;}
+flag:nth-child(5){border-top-color:pink;}
+
+</style>
+</head>
+
+<body>
+
+<!-- Star Fireworks -->
+<div class="firework fw1"></div>
+<div class="firework fw2"></div>
+<div class="firework fw3"></div>
+<div class="firework fw4"></div>
+<div class="firework fw5"></div>
+<div class="firework fw6"></div>
+<div class="firework fw7"></div>
+<div class="firework fw8"></div>
+
+<!-- Flags -->
+<div class="flags">
+  <div class="flag-group">
+    <div class="flag"></div>
+    <div class="flag"></div>
+    <div class="flag"></div>
+    <div class="flag"></div>
+    <div class="flag"></div>
+  </div>
+
+  <div class="flag-group">
+    <div class="flag"></div>
+    <div class="flag"></div>
+    <div class="flag"></div>
+    <div class="flag"></div>
+    <div class="flag"></div>
+  </div>
+</div>
+
+<h1>Happy Birthday My Soul❤️😍</h1>
+<div class="message">
+ I’m lucky to have you in my life<br>
+Thanks for all the laughter, secrets, and wonderful memories.
+</div>
+
+<!-- Next Button -->
+<button class="next-btn" onclick="nextPage()">Click for Surprise </button>
+
+<!-- Balloons -->
+<div class="balloon b1"></div>
+<div class="balloon b2"></div>
+<div class="balloon b3"></div>
+<div class="balloon b4"></div>
+
+<script>
+function nextPage(){
+    window.location.href = "next.html"; // change "next.html" to your next page URL
+}
+</script>
+
+</body>
+</html>

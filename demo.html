@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Cake</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#1a0026,#4b006e);
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  color:white;
+  overflow:hidden;
+}
+
+/* Cake Circle */
+.cake{
+  position:relative;
+  width:300px;
+  height:300px;
+  border-radius:50%;
+  border:6px solid gold;
+  overflow:hidden;
+  box-shadow:0 0 40px gold;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* Image inside cake */
+.cake img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:50%;
+}
+
+/* Crown */
+.crown{
+  position:absolute;
+  top:-50px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:60px;
+  z-index:10;
+}
+
+/* Confetti Canvas */
+canvas{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+
+/* Button */
+button{
+  margin-top:30px;
+  padding:10px 30px;
+  border:none;
+  border-radius:25px;
+  background:gold;
+  color:#4b006e;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+}
+button:hover{
+  transform:scale(1.1);
+}
+
+/* Bottom Message */
+#message{
+  margin-top:30px;
+  font-size:20px;
+  font-weight:400;
+  text-align:center;
+  max-width:80%;
+  opacity:0;
+  transition:1s;
+}
+</style>
+</head>
+
+<body>
+
+<div class="cake">
+  <div class="crown">👑</div>
+  <canvas id="confetti"></canvas>
+  <img src="OIP (8).webp" alt="Birthday Image">
+</div>
+
+<button onclick="celebrate()">Celebrate 🎉</button>
+
+<div id="message"></div>
+
+<!-- Music -->
+<audio id="song" src="Happy_birthday_my_dear_bestie_💗_🫂__Whatsapp_status💥__Coral_Editz(128k).m4a"></audio>
+
+<script>
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+canvas.width = 300;
+canvas.height = 300;
+
+let particles = [];
+let running = false;
+
+function createConfetti(){
+  const colors=["gold","pink","cyan","white","orange"];
+  particles.push({
+    x:150,
+    y:150,
+    vx:Math.random()*6-3,
+    vy:Math.random()*-6-3,
+    size:6,
+    color:colors[Math.floor(Math.random()*colors.length)],
+    life:100
+  });
+}
+
+function update(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  if(running){
+    for(let i=0;i<4;i++) createConfetti();
+  }
+
+  particles.forEach((p,i)=>{
+    p.x+=p.vx;
+    p.y+=p.vy;
+    p.vy+=0.15;
+    p.life--;
+    ctx.fillStyle=p.color;
+    ctx.fillRect(p.x,p.y,p.size,p.size);
+    if(p.life<=0) particles.splice(i,1);
+  });
+
+  requestAnimationFrame(update);
+}
+update();
+
+function celebrate(){
+  running = true;
+
+  const song = document.getElementById("song");
+  song.play();
+
+  const msg = document.getElementById("message");
+  msg.style.opacity = 1;
+
+  const text = "I hope that your birthday is as sweet as the cake and filled with happiness!";
+  
+  let i = 0;
+  msg.innerHTML = "";
+
+  function typeEffect(){
+    if(i < text.length){
+      msg.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typeEffect, 50);  // typing speed
+    }
+  }
+
+  typeEffect();
+
+  // Song ends → Thank you
+  song.onended = function(){
+    showThankYou();
+  };
+}
+function showThankYou(){
+  running = false;  
+
+  const thank=document.createElement("div");
+  thank.style.marginTop="25px";
+  thank.style.padding="15px 25px";
+  thank.style.borderRadius="15px";
+  thank.style.background="rgba(255,215,0,0.2)";
+  thank.style.border="2px solid gold";
+  thank.style.boxShadow="0 0 20px gold";
+  thank.style.fontSize="18px";
+  thank.style.opacity="0";
+  thank.style.transition="1s";
+  thank.innerText="💖 Thank you for spending your precious time here just for me. Redirecting to home... 💖";
+
+  document.body.appendChild(thank);
+
+  setTimeout(()=>{
+    thank.style.opacity="1";
+  },100);
+
+  // ⏳ After 5 seconds → go to first page
+  setTimeout(()=>{
+    window.location.href="index.html"; // change if needed
+  },4000);
+}
+
+</script>
+
+
+</body>
+</html>
